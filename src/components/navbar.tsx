@@ -8,7 +8,7 @@ const navLinks = [
 
 export function Navbar() {
   return (
-    <nav className="flex items-center fixed top-0 w-full justify-between px-12 py-6 border-b border-border bg-white">
+    <nav className="flex items-center fixed top-0 w-full justify-between z-10 px-12 py-6 border-b border-border bg-white">
       <span className="text-lg font-bold">PantaUlasan-AI</span>
 
       <ul className="flex items-center gap-10 list-none m-0 p-0">
