@@ -1,5 +1,5 @@
 import { useState, useMemo, useCallback, useRef, useEffect } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   allComplaints,
   type ComplaintRow,
@@ -312,12 +312,13 @@ function ComplaintPage() {
                   <StatusBadge status={row.status} />
                 </td>
                 <td className="px-5 py-4">
-                  <button
-                    type="button"
-                    className="p-1 hover:bg-gray-100 rounded transition-colors cursor-pointer"
+                  <Link
+                    to="/complaint/$nomorPesanan"
+                    params={{ nomorPesanan: row.nomorPesanan }}
+                    className="p-1 hover:bg-gray-100 rounded transition-colors cursor-pointer inline-block"
                   >
                     <ArrowRight className="size-4" />
-                  </button>
+                  </Link>
                 </td>
               </tr>
             ))}

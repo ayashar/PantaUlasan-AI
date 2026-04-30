@@ -213,3 +213,158 @@ export const allComplaints: ComplaintRow[] = Array.from(
 
 export const complaintQueue: ComplaintRow[] = allComplaints.slice(0, 5);
 
+export type ComplaintDetail = {
+  nomorPesanan: string;
+  namaPembeli: string;
+  tanggalKomplain: string;
+  namaProduk: string;
+  spesifikasiProduk: string;
+  buktiPendukung: string;
+  penilaianPelanggan: number;
+  prioritas: string;
+  status: ComplaintStatus;
+  alasanKomplain: string;
+  kataKunciKomplain: string[];
+  fotoKerusakan: string;
+  kondisiSebelumDikirim: string;
+  tingkatKemiripanBukti: number;
+  sentiment: string;
+  emosi: string;
+  tingkatKetidakpuasan: number;
+  rekomendasiAI: string;
+};
+
+export const complaintDetails: Record<string, ComplaintDetail> = {
+  N231B521: {
+    nomorPesanan: "N231B521",
+    namaPembeli: "IShinyou?",
+    tanggalKomplain: "08 Maret 2026",
+    namaProduk: "Baju Tidur Macan",
+    spesifikasiProduk: "All Size untuk Dewasa",
+    buktiPendukung: "Foto Kerusakan",
+    penilaianPelanggan: 5,
+    prioritas: "Tinggi",
+    status: "Belum diproses",
+    alasanKomplain:
+      "Halo admin, pesanan Baju Tidur Macan sudah sampai, tapi saat saya buka paketnya ternyata ada bagian kerah yang robek lumayan besar. Padahal plastiknya aman.",
+    kataKunciKomplain: ["Kerah Robek", "Barang Cacat", "Jahitan Lepas"],
+    fotoKerusakan: "/dummy-product.webp",
+    kondisiSebelumDikirim: "/dummy-product.webp",
+    tingkatKemiripanBukti: 90,
+    sentiment: "Negatif",
+    emosi: "Marah",
+    tingkatKetidakpuasan: 80,
+    rekomendasiAI:
+      "Berdasarkan analisis visual, direkomendasikan untuk Menyetujui Pengembalian Dana (Refund) 100%.",
+  },
+  K3FA9021: {
+    nomorPesanan: "K3FA9021",
+    namaPembeli: "Dohunniey",
+    tanggalKomplain: "02 Maret 2026",
+    namaProduk: "Baju Jalan-Jalan",
+    spesifikasiProduk: "Size M, Warna Navy",
+    buktiPendukung: "Foto Kerusakan",
+    penilaianPelanggan: 3,
+    prioritas: "Tinggi",
+    status: "Sedang diproses",
+    alasanKomplain:
+      "Barang yang diterima dalam kondisi rusak, jahitan pada bagian lengan tidak rapih dan ada benang yang lepas di beberapa tempat.",
+    kataKunciKomplain: ["Jahitan Tidak Rapih", "Benang Lepas", "Barang Rusak"],
+    fotoKerusakan: "/dummy-product.webp",
+    kondisiSebelumDikirim: "/dummy-product.webp",
+    tingkatKemiripanBukti: 75,
+    sentiment: "Negatif",
+    emosi: "Kecewa",
+    tingkatKetidakpuasan: 65,
+    rekomendasiAI:
+      "Berdasarkan analisis visual, direkomendasikan untuk Menawarkan Solusi Penggantian Barang.",
+  },
+  A8BF2310: {
+    nomorPesanan: "A8BF2310",
+    namaPembeli: "Rinachan",
+    tanggalKomplain: "15 April 2026",
+    namaProduk: "Kemeja Formal",
+    spesifikasiProduk: "Size L, Warna Putih",
+    buktiPendukung: "Foto Kerusakan",
+    penilaianPelanggan: 4,
+    prioritas: "Sedang",
+    status: "Belum diproses",
+    alasanKomplain:
+      "Warna kemeja yang diterima terlihat lebih pudar dibandingkan dengan foto produk yang ditampilkan. Bahan juga terasa lebih tipis dari yang diharapkan.",
+    kataKunciKomplain: ["Warna Pudar", "Tidak Sesuai Foto", "Bahan Tipis"],
+    fotoKerusakan: "/dummy-product.webp",
+    kondisiSebelumDikirim: "/dummy-product.webp",
+    tingkatKemiripanBukti: 60,
+    sentiment: "Negatif",
+    emosi: "Kecewa",
+    tingkatKetidakpuasan: 50,
+    rekomendasiAI:
+      "Berdasarkan analisis visual, direkomendasikan untuk Menawarkan Diskon pada Pembelian Berikutnya.",
+  },
+  P90X1122: {
+    nomorPesanan: "P90X1122",
+    namaPembeli: "Yunalesca",
+    tanggalKomplain: "22 Januari 2026",
+    namaProduk: "Celana Pendek",
+    spesifikasiProduk: "Size S, Warna Hitam",
+    buktiPendukung: "Foto Kerusakan",
+    penilaianPelanggan: 2,
+    prioritas: "Rendah",
+    status: "Sedang diproses",
+    alasanKomplain:
+      "Ukuran celana yang diterima tidak sesuai dengan panduan ukuran yang tertera. Size S terasa terlalu ketat di bagian pinggang.",
+    kataKunciKomplain: ["Ukuran Tidak Sesuai", "Panduan Salah"],
+    fotoKerusakan: "/dummy-product.webp",
+    kondisiSebelumDikirim: "/dummy-product.webp",
+    tingkatKemiripanBukti: 45,
+    sentiment: "Netral",
+    emosi: "Bingung",
+    tingkatKetidakpuasan: 40,
+    rekomendasiAI:
+      "Berdasarkan analisis, direkomendasikan untuk Menawarkan Penukaran Ukuran.",
+  },
+  D4FE8823: {
+    nomorPesanan: "D4FE8823",
+    namaPembeli: "HaruSky",
+    tanggalKomplain: "28 Februari 2026",
+    namaProduk: "Jaket Bomber",
+    spesifikasiProduk: "Size XL, Warna Olive",
+    buktiPendukung: "Video Kerusakan",
+    penilaianPelanggan: 1,
+    prioritas: "Sedang",
+    status: "Sedang diproses",
+    alasanKomplain:
+      "Resleting jaket macet dan tidak bisa ditutup sama sekali. Sudah dicoba dari awal tapi tetap tidak bisa. Sangat mengecewakan.",
+    kataKunciKomplain: ["Resleting Macet", "Cacat Produk"],
+    fotoKerusakan: "/dummy-product.webp",
+    kondisiSebelumDikirim: "/dummy-product.webp",
+    tingkatKemiripanBukti: 85,
+    sentiment: "Negatif",
+    emosi: "Marah",
+    tingkatKetidakpuasan: 90,
+    rekomendasiAI:
+      "Berdasarkan analisis visual, direkomendasikan untuk Menyetujui Pengembalian Dana (Refund) 100%.",
+  },
+  B7KC5501: {
+    nomorPesanan: "B7KC5501",
+    namaPembeli: "MizuTama",
+    tanggalKomplain: "10 April 2026",
+    namaProduk: "Rok Mini",
+    spesifikasiProduk: "Size M, Warna Pink",
+    buktiPendukung: "Foto Kerusakan",
+    penilaianPelanggan: 3,
+    prioritas: "Rendah",
+    status: "Belum diproses",
+    alasanKomplain:
+      "Bahan rok terasa sangat tipis dan transparan, tidak seperti yang diiklankan. Kualitas jahitan juga kurang rapih.",
+    kataKunciKomplain: ["Bahan Tipis", "Transparan", "Jahitan Kurang Rapih"],
+    fotoKerusakan: "/dummy-product.webp",
+    kondisiSebelumDikirim: "/dummy-product.webp",
+    tingkatKemiripanBukti: 55,
+    sentiment: "Negatif",
+    emosi: "Kecewa",
+    tingkatKetidakpuasan: 45,
+    rekomendasiAI:
+      "Berdasarkan analisis, direkomendasikan untuk Menawarkan Diskon 30% pada Pembelian Berikutnya.",
+  },
+};

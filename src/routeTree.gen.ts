@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ResolutionIndexRouteImport } from './routes/resolution/index'
 import { Route as ComplaintIndexRouteImport } from './routes/complaint/index'
+import { Route as ComplaintNomorPesananRouteImport } from './routes/complaint/$nomorPesanan'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,33 +29,47 @@ const ComplaintIndexRoute = ComplaintIndexRouteImport.update({
   path: '/complaint/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ComplaintNomorPesananRoute = ComplaintNomorPesananRouteImport.update({
+  id: '/complaint/$nomorPesanan',
+  path: '/complaint/$nomorPesanan',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/complaint/$nomorPesanan': typeof ComplaintNomorPesananRoute
   '/complaint/': typeof ComplaintIndexRoute
   '/resolution/': typeof ResolutionIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/complaint/$nomorPesanan': typeof ComplaintNomorPesananRoute
   '/complaint': typeof ComplaintIndexRoute
   '/resolution': typeof ResolutionIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/complaint/$nomorPesanan': typeof ComplaintNomorPesananRoute
   '/complaint/': typeof ComplaintIndexRoute
   '/resolution/': typeof ResolutionIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/complaint/' | '/resolution/'
+  fullPaths: '/' | '/complaint/$nomorPesanan' | '/complaint/' | '/resolution/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/complaint' | '/resolution'
-  id: '__root__' | '/' | '/complaint/' | '/resolution/'
+  to: '/' | '/complaint/$nomorPesanan' | '/complaint' | '/resolution'
+  id:
+    | '__root__'
+    | '/'
+    | '/complaint/$nomorPesanan'
+    | '/complaint/'
+    | '/resolution/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ComplaintNomorPesananRoute: typeof ComplaintNomorPesananRoute
   ComplaintIndexRoute: typeof ComplaintIndexRoute
   ResolutionIndexRoute: typeof ResolutionIndexRoute
 }
@@ -82,11 +97,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComplaintIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/complaint/$nomorPesanan': {
+      id: '/complaint/$nomorPesanan'
+      path: '/complaint/$nomorPesanan'
+      fullPath: '/complaint/$nomorPesanan'
+      preLoaderRoute: typeof ComplaintNomorPesananRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ComplaintNomorPesananRoute: ComplaintNomorPesananRoute,
   ComplaintIndexRoute: ComplaintIndexRoute,
   ResolutionIndexRoute: ResolutionIndexRoute,
 }
