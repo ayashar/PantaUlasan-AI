@@ -14,6 +14,15 @@ const config = defineConfig({
     tanstackRouter({ target: 'react', autoCodeSplitting: true }),
     viteReact(),
   ],
+  server: {
+    proxy: {
+      '/api': {
+        target: 'https://pantaulasan-api.blackdesert-3a0ca7ab.eastasia.azurecontainerapps.io',
+        changeOrigin: true,
+        secure: true,
+      },
+    },
+  },
 })
 
 export default config

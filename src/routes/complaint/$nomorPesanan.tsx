@@ -1,14 +1,59 @@
+import { useState, useEffect } from "react";
 import { createFileRoute, Link, useParams } from "@tanstack/react-router";
 import { complaintDetails } from "../../lib/dummy-data";
-import { ArrowLeft, Upload } from "lucide-react";
+import { predictReview, type PredictResponse } from "../../lib/api";
+import { ArrowLeft, Upload, Loader2 } from "lucide-react";
 
 export const Route = createFileRoute("/complaint/$nomorPesanan")({
   component: ComplaintDetailPage,
 });
 
+function SkeletonCard() {
+  return (
+    <div className="border border-border bg-lighter-gray p-5 animate-pulse">
+      <div className="h-3 w-24 bg-border rounded mb-4" />
+      <div className="h-8 w-20 bg-border rounded" />
+    </div>
+  );
+}
+
 function ComplaintDetailPage() {
   const { nomorPesanan } = useParams({ from: "/complaint/$nomorPesanan" });
   const detail = complaintDetails[nomorPesanan];
+
+  const [prediction, setPrediction] = useState<PredictResponse | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!detail) return;
+
+    let cancelled = false;
+    setLoading(true);
+    setError(null);
+
+    predictReview({
+      nama_produk: detail.namaProduk,
+      spesifikasi_produk: detail.spesifikasiProduk,
+      review_customer: detail.alasanKomplain,
+      rating_customer: detail.penilaianPelanggan,
+      gambar_before: detail.kondisiSebelumDikirim,
+      gambar_after: detail.fotoKerusakan,
+    })
+      .then((res) => {
+        if (!cancelled) setPrediction(res);
+      })
+      .catch((err) => {
+        if (!cancelled) setError(err instanceof Error ? err.message : "Gagal memuat analisis AI");
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [detail]);
 
   if (!detail) {
     return (
@@ -30,12 +75,18 @@ function ComplaintDetailPage() {
     { label: "Penilaian Pelanggan", value: String(detail.penilaianPelanggan) },
   ];
 
-  const analysisCards = [
-    { label: "Tingkat Kemiripan Bukti", value: `${detail.tingkatKemiripanBukti}%` },
-    { label: "Sentiment", value: detail.sentiment },
-    { label: "Emosi", value: detail.emosi },
-    { label: "Tingkat Ketidakpuasan", value: `${detail.tingkatKetidakpuasan}%` },
-  ];
+  const keywords = prediction ? prediction.keywords : detail.kataKunciKomplain;
+
+  const analysisCards = prediction
+    ? [
+        { label: "Tingkat Kemiripan Bukti", value: `${Math.round(prediction.match_score * 100)}%` },
+        { label: "Sentiment", value: prediction.sentiment },
+        { label: "Emosi", value: prediction.emotion },
+        { label: "Tingkat Ketidakpuasan", value: `${Math.round(prediction.skor_ketidakpuasan)}%` },
+      ]
+    : [];
+
+  const rekomendasiAI = prediction?.kepastian_refund ?? "";
 
   return (
     <div className="flex flex-col gap-8">
@@ -80,11 +131,19 @@ function ComplaintDetailPage() {
             <div>
               <h3 className="text-sm font-bold mb-2">Kata Kunci Komplain</h3>
               <div className="flex gap-2 flex-wrap">
-                {detail.kataKunciKomplain.map((kw) => (
-                  <span key={kw} className="text-sm border border-border px-3.5 py-1.5 bg-white">
-                    {kw}
-                  </span>
-                ))}
+                {loading ? (
+                  <>
+                    <span className="h-7 w-20 bg-border rounded animate-pulse" />
+                    <span className="h-7 w-24 bg-border rounded animate-pulse" />
+                    <span className="h-7 w-16 bg-border rounded animate-pulse" />
+                  </>
+                ) : (
+                  keywords.map((kw) => (
+                    <span key={kw} className="text-sm border border-border px-3.5 py-1.5 bg-white">
+                      {kw}
+                    </span>
+                  ))
+                )}
               </div>
             </div>
           </div>
@@ -127,18 +186,37 @@ function ComplaintDetailPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-5 gap-4">
-            {analysisCards.map((card) => (
-              <div key={card.label} className="border border-border bg-lighter-gray p-5">
-                <p className="text-xs text-foreground/70 mb-3">{card.label}</p>
-                <p className="text-3xl font-bold">{card.value}</p>
-              </div>
-            ))}
-            <div className="border border-border bg-lighter-gray p-5">
-              <p className="text-xs text-foreground/70 mb-3">Rekomendasi Keputusan AI</p>
-              <p className="text-sm font-bold leading-snug">{detail.rekomendasiAI}</p>
+          {loading && (
+            <div className="grid grid-cols-5 gap-4">
+              <SkeletonCard />
+              <SkeletonCard />
+              <SkeletonCard />
+              <SkeletonCard />
+              <SkeletonCard />
             </div>
-          </div>
+          )}
+
+          {error && (
+            <div className="border border-red-200 bg-red-50 p-4 rounded text-sm text-red-700">
+              <p className="font-bold mb-1">Gagal memuat analisis AI</p>
+              <p>{error}</p>
+            </div>
+          )}
+
+          {prediction && !loading && (
+            <div className="grid grid-cols-5 gap-4">
+              {analysisCards.map((card) => (
+                <div key={card.label} className="border border-border bg-lighter-gray p-5">
+                  <p className="text-xs text-foreground/70 mb-3">{card.label}</p>
+                  <p className="text-3xl font-bold">{card.value}</p>
+                </div>
+              ))}
+              <div className="border border-border bg-lighter-gray p-5">
+                <p className="text-xs text-foreground/70 mb-3">Rekomendasi Keputusan AI</p>
+                <p className="text-sm font-bold leading-snug">{rekomendasiAI}</p>
+              </div>
+            </div>
+          )}
         </div>
       </section>
       <div className="h-20" />

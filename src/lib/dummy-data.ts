@@ -227,11 +227,6 @@ export type ComplaintDetail = {
   kataKunciKomplain: string[];
   fotoKerusakan: string;
   kondisiSebelumDikirim: string;
-  tingkatKemiripanBukti: number;
-  sentiment: string;
-  emosi: string;
-  tingkatKetidakpuasan: number;
-  rekomendasiAI: string;
 };
 
 export const complaintDetails: Record<string, ComplaintDetail> = {
@@ -250,12 +245,6 @@ export const complaintDetails: Record<string, ComplaintDetail> = {
     kataKunciKomplain: ["Kerah Robek", "Barang Cacat", "Jahitan Lepas"],
     fotoKerusakan: "/dummy-product.webp",
     kondisiSebelumDikirim: "/dummy-product.webp",
-    tingkatKemiripanBukti: 90,
-    sentiment: "Negatif",
-    emosi: "Marah",
-    tingkatKetidakpuasan: 80,
-    rekomendasiAI:
-      "Berdasarkan analisis visual, direkomendasikan untuk Menyetujui Pengembalian Dana (Refund) 100%.",
   },
   K3FA9021: {
     nomorPesanan: "K3FA9021",
@@ -272,12 +261,6 @@ export const complaintDetails: Record<string, ComplaintDetail> = {
     kataKunciKomplain: ["Jahitan Tidak Rapih", "Benang Lepas", "Barang Rusak"],
     fotoKerusakan: "/dummy-product.webp",
     kondisiSebelumDikirim: "/dummy-product.webp",
-    tingkatKemiripanBukti: 75,
-    sentiment: "Negatif",
-    emosi: "Kecewa",
-    tingkatKetidakpuasan: 65,
-    rekomendasiAI:
-      "Berdasarkan analisis visual, direkomendasikan untuk Menawarkan Solusi Penggantian Barang.",
   },
   A8BF2310: {
     nomorPesanan: "A8BF2310",
@@ -294,12 +277,6 @@ export const complaintDetails: Record<string, ComplaintDetail> = {
     kataKunciKomplain: ["Warna Pudar", "Tidak Sesuai Foto", "Bahan Tipis"],
     fotoKerusakan: "/dummy-product.webp",
     kondisiSebelumDikirim: "/dummy-product.webp",
-    tingkatKemiripanBukti: 60,
-    sentiment: "Negatif",
-    emosi: "Kecewa",
-    tingkatKetidakpuasan: 50,
-    rekomendasiAI:
-      "Berdasarkan analisis visual, direkomendasikan untuk Menawarkan Diskon pada Pembelian Berikutnya.",
   },
   P90X1122: {
     nomorPesanan: "P90X1122",
@@ -316,12 +293,6 @@ export const complaintDetails: Record<string, ComplaintDetail> = {
     kataKunciKomplain: ["Ukuran Tidak Sesuai", "Panduan Salah"],
     fotoKerusakan: "/dummy-product.webp",
     kondisiSebelumDikirim: "/dummy-product.webp",
-    tingkatKemiripanBukti: 45,
-    sentiment: "Netral",
-    emosi: "Bingung",
-    tingkatKetidakpuasan: 40,
-    rekomendasiAI:
-      "Berdasarkan analisis, direkomendasikan untuk Menawarkan Penukaran Ukuran.",
   },
   D4FE8823: {
     nomorPesanan: "D4FE8823",
@@ -338,12 +309,6 @@ export const complaintDetails: Record<string, ComplaintDetail> = {
     kataKunciKomplain: ["Resleting Macet", "Cacat Produk"],
     fotoKerusakan: "/dummy-product.webp",
     kondisiSebelumDikirim: "/dummy-product.webp",
-    tingkatKemiripanBukti: 85,
-    sentiment: "Negatif",
-    emosi: "Marah",
-    tingkatKetidakpuasan: 90,
-    rekomendasiAI:
-      "Berdasarkan analisis visual, direkomendasikan untuk Menyetujui Pengembalian Dana (Refund) 100%.",
   },
   B7KC5501: {
     nomorPesanan: "B7KC5501",
@@ -360,11 +325,5 @@ export const complaintDetails: Record<string, ComplaintDetail> = {
     kataKunciKomplain: ["Bahan Tipis", "Transparan", "Jahitan Kurang Rapih"],
     fotoKerusakan: "/dummy-product.webp",
     kondisiSebelumDikirim: "/dummy-product.webp",
-    tingkatKemiripanBukti: 55,
-    sentiment: "Negatif",
-    emosi: "Kecewa",
-    tingkatKetidakpuasan: 45,
-    rekomendasiAI:
-      "Berdasarkan analisis, direkomendasikan untuk Menawarkan Diskon 30% pada Pembelian Berikutnya.",
   },
 };

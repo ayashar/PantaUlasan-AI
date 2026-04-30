@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://pantaulasan-api.blackdesert-3a0ca7ab.eastasia.azurecontainerapps.io/api/:path*"
+    }
+  ]
+}
